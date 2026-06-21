@@ -24,9 +24,19 @@
     <form method="POST" action="{{ route('compose.generate') }}" class="space-y-2 mb-5 pb-5 border-b border-slate-100">
         @csrf
         <label class="block text-sm font-medium">✨ Generate caption dengan AI</label>
+        @if ($products->isNotEmpty())
+            <select name="product_id" class="w-full rounded border-slate-300 border px-3 py-2 text-sm">
+                <option value="">— tanpa produk (caption umum) —</option>
+                @foreach ($products as $pr)
+                    <option value="{{ $pr->id }}" @selected(session('product_id') == $pr->id)>
+                        {{ $pr->nama_produk }} (Rp {{ number_format($pr->harga, 0, ',', '.') }})
+                    </option>
+                @endforeach
+            </select>
+        @endif
         <div class="flex gap-2">
             <input name="prompt" value="{{ session('prompt') }}"
-                   placeholder="mis. promo akhir tahun untuk produk baru"
+                   placeholder="arahan tambahan (mis. tekankan diskon, gaya santai)"
                    class="flex-1 rounded border-slate-300 border px-3 py-2">
             <button class="bg-violet-600 text-white rounded px-4 py-2 text-sm font-medium whitespace-nowrap">Generate</button>
         </div>

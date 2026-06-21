@@ -40,6 +40,16 @@ class Tenant extends Model
         return $this->hasMany(ChannelConnection::class);
     }
 
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    public function categories(): HasMany
+    {
+        return $this->hasMany(Category::class);
+    }
+
     public function isActive(): bool
     {
         return $this->status === 'active';

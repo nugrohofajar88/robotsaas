@@ -14,11 +14,15 @@ use Illuminate\Support\Facades\Log;
  */
 class CaptionGenerator
 {
-    public function generate(string $prompt, ?string $brand = null, ?string $desc = null, ?string $persona = null): array
+    public function generate(string $prompt, ?string $brand = null, ?string $desc = null, ?string $persona = null, ?string $product = null): array
     {
         $key = (string) config('services.gemini.key');
         if ($key === '') {
             return ['ok' => false, 'error' => 'GEMINI_API_KEY belum diisi'];
+        }
+
+        if ($product) {
+            $prompt = "Buat caption untuk produk ini:\n{$product}\n\nArahan tambahan: {$prompt}";
         }
 
         $model = (string) config('services.gemini.model', 'gemini-2.0-flash');

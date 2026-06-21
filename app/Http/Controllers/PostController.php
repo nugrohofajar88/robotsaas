@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\Product;
 use App\Services\Ai\CaptionGenerator;
 use App\Services\Ai\ImageGenerator;
 use App\Services\Meta\TenantContentPublisher;
+use App\Support\ProductCatalog;
 use App\Support\Tenancy;
 use App\Support\TenantCredentials;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +20,7 @@ class PostController extends Controller
     {
         return view('compose', [
             'posts' => Post::latest()->limit(20)->get(),
+            'products' => Product::orderBy('nama_produk')->get(),
             'hasFacebook' => $creds->has('facebook'),
             'hasInstagram' => $creds->has('instagram'),
         ]);
@@ -25,14 +28,25 @@ class PostController extends Controller
 
     public function generate(Request $request, CaptionGenerator $ai, Tenancy $tenancy): RedirectResponse
     {
-        $data = $request->validate(['prompt' => ['required', 'string', 'max:1000']]);
+        $data = $request->validate([
+            'prompt' => ['nullable', 'required_without:product_id', 'string', 'max:1000'],
+            'product_id' => ['nullable', 'integer'],
+        ]);
 
         $tenant = $tenancy->current();
+
+        $productLine = null;
+        if (! empty($data['product_id'])) {
+            $product = Product::with('category')->find($data['product_id']); // ter-scope tenant
+            $productLine = $product ? ProductCatalog::line($product) : null;
+        }
+
         $res = $ai->generate(
-            $data['prompt'],
+            $data['prompt'] ?? 'Buat caption promosi yang menarik.',
             $tenant?->brandName(),
             $tenant?->brand_description,
             $tenant?->brand_persona,
+            $productLine,
         );
 
         if (! $res['ok']) {
@@ -43,6 +57,7 @@ class PostController extends Controller
 
         return redirect()->route('compose')
             ->with('prompt', $data['prompt'])
+            ->with('product_id', $data['product_id'] ?? null)
             ->with('generated', $res['caption'])
             ->with('image_url', session('image_url'))       // jaga gambar yang sudah dibuat
             ->with('image_prompt', session('image_prompt'));

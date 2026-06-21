@@ -4,6 +4,7 @@ namespace App\Services\Ai;
 
 use App\Models\Conversation;
 use App\Models\Tenant;
+use App\Support\ProductCatalog;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -30,12 +31,19 @@ class ChatReplyGenerator
         $persona = $tenant->chat_persona
             ?: 'Asisten customer service yang ramah, membantu, dan menjawab singkat.';
 
+        $catalog = ProductCatalog::forTenant($tenant);
+        $catalogBlock = $catalog !== ''
+            ? "\n\nKatalog produk kami (acuan harga & stok):\n{$catalog}\n"
+                ."Jika pelanggan menanyakan produk/harga/stok, jawab BERDASARKAN katalog ini. "
+                .'Bila produk tidak ada di katalog, katakan belum tersedia. Jangan mengarang harga/stok.'
+            : '';
+
         $instructions = <<<TXT
         Anda {$persona}
         Anda mewakili {$brand}{$descLine}, membalas pesan WhatsApp pelanggan.
         - Bahasa Indonesia, natural, sopan, tidak kaku.
         - Jawab langsung ke kebutuhan pelanggan; jangan mengarang fakta (harga, stok) bila tidak diberikan.
-        - Hanya keluarkan teks balasannya saja, tanpa label.
+        - Hanya keluarkan teks balasannya saja, tanpa label.{$catalogBlock}
         TXT;
 
         $model = (string) config('services.gemini.model', 'gemini-2.0-flash');
