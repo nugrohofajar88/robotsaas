@@ -25,7 +25,9 @@
             @endif
         </div>
         <p class="text-sm text-slate-500">Channel tersambung:
-            {{ $tenant->channelConnections()->count() }} — sambungkan WhatsApp/Meta di langkah berikutnya.</p>
+            {{ $tenant->channelConnections()->count() }}.
+            <a href="{{ route('channels') }}" class="text-slate-900 underline">Kelola channel →</a>
+        </p>
     @else
         <p class="text-sm text-red-600">Tidak ada tenant aktif.</p>
     @endif

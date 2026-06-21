@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\ChannelController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Oauth\MetaOAuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
@@ -19,6 +21,14 @@ Route::middleware('guest')->group(function () {
 // Terautentikasi + tenant aktif ter-resolve.
 Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    // Channels (onboarding)
+    Route::get('/channels', [ChannelController::class, 'index'])->name('channels');
+    Route::delete('/channels/{connection}', [ChannelController::class, 'destroy'])->name('channels.destroy');
+
+    // OAuth Meta (FB/IG posting)
+    Route::get('/oauth/meta/redirect', [MetaOAuthController::class, 'redirect'])->name('oauth.meta.redirect');
+    Route::get('/oauth/meta/callback', [MetaOAuthController::class, 'callback'])->name('oauth.meta.callback');
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])

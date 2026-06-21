@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    // Satu Meta app (platform) melayani SEMUA tenant. Token hasil OAuth per
+    // klien disimpan di channel_connections, bukan di sini.
+    'meta' => [
+        'app_id' => env('META_APP_ID'),
+        'app_secret' => env('META_APP_SECRET'),
+        'redirect_uri' => env('META_REDIRECT_URI'), // mis. https://app.test/oauth/meta/callback
+        'graph_version' => env('META_GRAPH_VERSION', 'v21.0'),
+    ],
+
 ];
