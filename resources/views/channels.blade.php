@@ -22,6 +22,10 @@
             META_APP_ID belum diisi di .env — set kredensial Meta app dulu untuk mengaktifkan tombol.
         </p>
     @endif
+
+    <p class="text-xs text-slate-400 mt-4 border-t border-slate-100 pt-3">
+        💬 <b>WhatsApp</b> disiapkan oleh admin: kirim nomor WA-mu, lalu scan QR sekali. Hubungi admin untuk mengaktifkan.
+    </p>
 </div>
 
 <div class="bg-white rounded-xl shadow p-6">
