@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Support\Tenancy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
@@ -25,7 +26,10 @@ class ProductController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        Product::create($this->validated($request));
+        $data = $this->validated($request);
+        $data['image_path'] = $this->storeImage($request);
+
+        Product::create($data);
 
         return redirect()->route('products.index')->with('status', 'Produk ditambahkan.');
     }
@@ -40,20 +44,37 @@ class ProductController extends Controller
 
     public function update(Request $request, int $product): RedirectResponse
     {
-        Product::findOrFail($product)->update($this->validated($request));
+        $model = Product::findOrFail($product);
+        $data = $this->validated($request);
+
+        if ($path = $this->storeImage($request)) {
+            $this->deleteImage($model->image_path);
+            $data['image_path'] = $path;
+        } elseif ($request->boolean('remove_image')) {
+            $this->deleteImage($model->image_path);
+            $data['image_path'] = null;
+        }
+
+        $model->update($data);
 
         return redirect()->route('products.index')->with('status', 'Produk diperbarui.');
     }
 
     public function destroy(int $product): RedirectResponse
     {
-        Product::findOrFail($product)->delete();
+        $model = Product::findOrFail($product);
+        $this->deleteImage($model->image_path);
+        $model->delete();
 
         return back()->with('status', 'Produk dihapus.');
     }
 
     private function validated(Request $request): array
     {
+        $request->validate([
+            'image' => ['nullable', 'image', 'max:8192'], // maks 8MB
+        ]);
+
         return $request->validate([
             'nama_produk' => ['required', 'string', 'max:255'],
             'harga' => ['required', 'integer', 'min:0'],
@@ -64,6 +85,25 @@ class ProductController extends Controller
                 Rule::exists('categories', 'id')->where('tenant_id', app(Tenancy::class)->id()),
             ],
         ]);
+    }
+
+    /** Simpan foto produk ke public/uploads (ter-scope tenant), kembalikan path atau null. */
+    private function storeImage(Request $request): ?string
+    {
+        if (! $request->hasFile('image')) {
+            return null;
+        }
+
+        $dir = 'products/'.(app(Tenancy::class)->id() ?: 'shared');
+
+        return $request->file('image')->storePublicly($dir, 'public_uploads');
+    }
+
+    private function deleteImage(?string $path): void
+    {
+        if ($path) {
+            Storage::disk('public_uploads')->delete($path);
+        }
     }
 
     private function categories()

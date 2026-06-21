@@ -23,10 +23,19 @@
             @forelse ($products as $p)
                 <tr>
                     <td class="px-4 py-2">
-                        <div class="font-medium">{{ $p->nama_produk }}</div>
-                        @if ($p->keterangan)
-                            <div class="text-xs text-slate-400">{{ \Illuminate\Support\Str::limit($p->keterangan, 60) }}</div>
-                        @endif
+                        <div class="flex items-center gap-3">
+                            @if ($p->imageUrl())
+                                <img src="{{ $p->imageUrl() }}" alt="" class="w-10 h-10 rounded object-cover border">
+                            @else
+                                <div class="w-10 h-10 rounded bg-slate-100 border flex items-center justify-center text-slate-300 text-xs">—</div>
+                            @endif
+                            <div>
+                                <div class="font-medium">{{ $p->nama_produk }}</div>
+                                @if ($p->keterangan)
+                                    <div class="text-xs text-slate-400">{{ \Illuminate\Support\Str::limit($p->keterangan, 60) }}</div>
+                                @endif
+                            </div>
+                        </div>
                     </td>
                     <td class="px-4 py-2 text-slate-500">{{ $p->category->name ?? '—' }}</td>
                     <td class="px-4 py-2 text-right">Rp {{ number_format($p->harga, 0, ',', '.') }}</td>

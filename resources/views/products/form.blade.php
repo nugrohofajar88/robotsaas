@@ -13,9 +13,23 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ $editing ? route('products.update', $product->id) : route('products.store') }}" class="space-y-4">
+    <form method="POST" action="{{ $editing ? route('products.update', $product->id) : route('products.store') }}"
+          enctype="multipart/form-data" class="space-y-4">
         @csrf
         @if ($editing) @method('PUT') @endif
+
+        <div>
+            <label class="block text-sm mb-1">Foto produk</label>
+            @if ($product->imageUrl())
+                <img src="{{ $product->imageUrl() }}" alt="foto" class="mb-2 rounded-lg border max-h-40">
+                <label class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+                    <input type="checkbox" name="remove_image" value="1"> Hapus foto saat ini
+                </label>
+            @endif
+            <input type="file" name="image" accept="image/*"
+                   class="w-full rounded border-slate-300 border px-3 py-2 text-sm">
+            <p class="text-xs text-slate-400 mt-1">JPG/PNG/WebP, maks 8MB. Opsional.</p>
+        </div>
 
         <div>
             <label class="block text-sm mb-1">Nama produk</label>
