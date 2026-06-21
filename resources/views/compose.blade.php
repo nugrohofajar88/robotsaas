@@ -33,6 +33,32 @@
         <p class="text-xs text-slate-400">Hasil AI muncul di kolom Caption — bisa kamu edit sebelum posting.</p>
     </form>
 
+    @if (session('error_image'))
+        <div class="mb-4 rounded bg-amber-50 border border-amber-200 text-amber-800 px-4 py-2 text-sm">
+            Gagal generate gambar: {{ session('error_image') }}
+        </div>
+    @endif
+
+    {{-- Form 1b: generate gambar dengan AI --}}
+    <form method="POST" action="{{ route('compose.image') }}" class="space-y-2 mb-5 pb-5 border-b border-slate-100">
+        @csrf
+        <label class="block text-sm font-medium">🖼️ Generate gambar dengan AI</label>
+        <div class="flex gap-2">
+            <input name="image_prompt" value="{{ session('image_prompt') }}"
+                   placeholder="mis. foto produk sepatu lari di atas meja kayu, pencahayaan natural"
+                   class="flex-1 rounded border-slate-300 border px-3 py-2">
+            <select name="aspect" class="rounded border-slate-300 border px-2 py-2 text-sm">
+                <option value="1:1">1:1</option>
+                <option value="4:3">4:3</option>
+                <option value="3:4">3:4</option>
+                <option value="16:9">16:9</option>
+                <option value="9:16">9:16</option>
+            </select>
+            <button class="bg-emerald-600 text-white rounded px-4 py-2 text-sm font-medium whitespace-nowrap">Generate</button>
+        </div>
+        <p class="text-xs text-slate-400">Hasil mengisi URL Gambar otomatis & muncul preview di bawah.</p>
+    </form>
+
     {{-- Form 2: posting --}}
     <form method="POST" action="{{ route('compose') }}" class="space-y-4">
         @csrf
@@ -43,9 +69,12 @@
         </div>
         <div>
             <label class="block text-sm mb-1">URL Gambar <span class="text-slate-400">(publik — wajib untuk Instagram)</span></label>
-            <input name="image_url" type="url" value="{{ old('image_url') }}" placeholder="https://..."
+            <input name="image_url" type="url" value="{{ old('image_url', session('image_url')) }}" placeholder="https://..."
                    class="w-full rounded border-slate-300 border px-3 py-2">
             <p class="text-xs text-slate-400 mt-1">Harus URL publik yang bisa diakses Meta. FB bisa tanpa gambar.</p>
+            @if (session('image_url'))
+                <img src="{{ session('image_url') }}" alt="preview" class="mt-2 rounded-lg border max-h-56">
+            @endif
         </div>
         <div>
             <span class="block text-sm mb-1">Publikasikan ke</span>

@@ -47,6 +47,7 @@ return [
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-2.0-flash'),
+        'image_model' => env('GEMINI_IMAGE_MODEL', 'imagen-3.0-generate-002'),
     ],
 
 ];

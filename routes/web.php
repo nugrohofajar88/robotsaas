@@ -34,6 +34,7 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     // Compose / posting
     Route::get('/compose', [PostController::class, 'index'])->name('compose');
     Route::post('/compose/generate', [PostController::class, 'generate'])->name('compose.generate');
+    Route::post('/compose/image', [PostController::class, 'generateImage'])->name('compose.image');
     Route::post('/compose', [PostController::class, 'store']);
 });
 

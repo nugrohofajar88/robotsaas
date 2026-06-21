@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use App\Services\Ai\CaptionGenerator;
+use App\Services\Ai\ImageGenerator;
 use App\Services\Meta\TenantContentPublisher;
 use App\Support\Tenancy;
 use App\Support\TenantCredentials;
@@ -35,7 +36,28 @@ class PostController extends Controller
 
         return redirect()->route('compose')
             ->with('prompt', $data['prompt'])
-            ->with('generated', $res['caption']);
+            ->with('generated', $res['caption'])
+            ->with('image_url', session('image_url'))       // jaga gambar yang sudah dibuat
+            ->with('image_prompt', session('image_prompt'));
+    }
+
+    public function generateImage(Request $request, ImageGenerator $ai, Tenancy $tenancy): RedirectResponse
+    {
+        $data = $request->validate([
+            'image_prompt' => ['required', 'string', 'max:1000'],
+            'aspect' => ['nullable', 'in:1:1,4:3,3:4,16:9,9:16'],
+        ]);
+
+        $res = $ai->generate($data['image_prompt'], $tenancy->id(), $data['aspect'] ?? '1:1');
+
+        $redirect = redirect()->route('compose')
+            ->with('prompt', session('prompt'))
+            ->with('generated', session('generated'))
+            ->with('image_prompt', $data['image_prompt']);
+
+        return $res['ok']
+            ? $redirect->with('image_url', $res['url'])
+            : $redirect->with('error_image', $res['error']);
     }
 
     public function store(Request $request, TenantContentPublisher $publisher, TenantCredentials $creds): RedirectResponse
