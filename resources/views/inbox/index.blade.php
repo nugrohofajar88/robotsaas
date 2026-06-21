@@ -1,35 +1,51 @@
 @extends('layouts.app')
 @section('content')
-<div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-semibold">Inbox</h1>
-    <a href="{{ route('dashboard') }}" class="text-sm text-slate-600 underline">← Dashboard</a>
+<div class="mb-lg">
+    <h1 class="text-headline-lg font-bold text-primary">WhatsApp Inbox</h1>
+    <p class="text-body-md text-on-surface-variant">Kelola percakapan & balas calon pembeli.</p>
 </div>
 
-<div class="bg-white rounded-xl shadow divide-y divide-slate-100">
+<div class="bg-white rounded-2xl card-shadow border border-outline-variant/30 overflow-hidden divide-y divide-outline-variant/20">
     @forelse ($conversations as $c)
-        <a href="{{ route('inbox.show', $c->id) }}" class="flex items-center justify-between px-5 py-3 hover:bg-slate-50">
-            <div class="min-w-0">
-                <div class="font-medium">
-                    {{ $c->contact->name ?? $c->contact->phone }}
-                    <span class="text-xs text-slate-400 ml-1">{{ $c->contact->phone }}</span>
-                </div>
-                <div class="text-sm text-slate-500 truncate max-w-md">
-                    {{ \Illuminate\Support\Str::limit(optional($c->latestMessage)->body, 60) ?: '—' }}
+        <a href="{{ route('inbox.show', $c->id) }}" class="flex gap-md items-start p-md hover:bg-surface-container-high transition-colors {{ $c->unread > 0 ? 'bg-primary-container/[0.04]' : '' }}">
+            <div class="relative shrink-0">
+                <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold">
+                    {{ strtoupper(mb_substr($c->contact->name ?? $c->contact->phone, 0, 1)) }}
                 </div>
             </div>
-            <div class="text-right shrink-0 ml-3">
-                @if ($c->unread > 0)
-                    <span class="inline-block bg-green-500 text-white text-xs rounded-full px-2 py-0.5">{{ $c->unread }}</span>
-                @endif
-                <div class="text-xs text-slate-400 mt-1">{{ optional($c->last_message_at)->diffForHumans() }}</div>
-                <span class="text-[10px] bg-slate-100 rounded px-1.5 py-0.5 capitalize text-slate-500">{{ $c->stage }}</span>
-                @unless ($c->ai_enabled)
-                    <span class="text-xs text-amber-600">AI off</span>
-                @endunless
+            <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center mb-1">
+                    <h3 class="text-title-lg font-semibold truncate">{{ $c->contact->name ?? $c->contact->phone }}</h3>
+                    <span class="text-label-sm text-outline shrink-0 ml-2">{{ optional($c->last_message_at)->diffForHumans(short: true) }}</span>
+                </div>
+                <div class="flex items-center gap-sm mb-1">
+                    <span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded text-[10px] uppercase tracking-wider font-semibold">{{ $c->stage }}</span>
+                    @if ($c->ai_enabled)
+                        <span class="flex items-center gap-1 px-2 py-0.5 bg-primary-container/10 text-primary rounded text-[10px] font-semibold">
+                            <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">smart_toy</span> AI Aktif
+                        </span>
+                    @else
+                        <span class="flex items-center gap-1 px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded text-[10px] font-semibold">
+                            <span class="material-symbols-outlined text-[12px]">person</span> Manual
+                        </span>
+                    @endif
+                </div>
+                <div class="flex justify-between items-end gap-2">
+                    <p class="text-body-sm text-on-surface-variant truncate">{{ \Illuminate\Support\Str::limit(optional($c->latestMessage)->body, 60) ?: '—' }}</p>
+                    @if ($c->unread > 0)
+                        <span class="bg-primary text-on-primary min-w-5 h-5 px-1.5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0">{{ $c->unread }}</span>
+                    @endif
+                </div>
             </div>
         </a>
     @empty
-        <p class="text-sm text-slate-500 px-5 py-6">Belum ada percakapan masuk.</p>
+        <div class="p-2xl text-center">
+            <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-lg">
+                <span class="material-symbols-outlined text-primary text-5xl">forum</span>
+            </div>
+            <h2 class="text-headline-md font-semibold mb-sm">Belum ada percakapan</h2>
+            <p class="text-body-md text-on-surface-variant">Pesan WhatsApp dari pelanggan akan muncul di sini.</p>
+        </div>
     @endforelse
 </div>
 @endsection
