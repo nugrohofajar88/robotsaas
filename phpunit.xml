@@ -25,6 +25,10 @@
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_DATABASE" value=":memory:"/>
+        <!-- Kosongkan kredensial eksternal: test tak boleh memanggil API nyata. -->
+        <env name="GEMINI_API_KEY" value=""/>
+        <env name="OPENROUTER_API_KEY" value=""/>
+        <env name="META_APP_ID" value=""/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
