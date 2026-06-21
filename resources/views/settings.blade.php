@@ -38,6 +38,20 @@
                       class="w-full rounded border-slate-300 border px-3 py-2">{{ old('brand_persona', $tenant->brand_persona) }}</textarea>
             <p class="text-xs text-slate-400 mt-1">Mengarahkan nada tulisan caption AI.</p>
         </div>
+
+        <div class="border-t border-slate-100 pt-4">
+            <label class="block text-sm mb-1">Persona Chat (balasan WhatsApp)</label>
+            <textarea name="chat_persona" rows="3"
+                      placeholder="mis. asisten CS ramah, sopan, jawab singkat, sapaan akrab"
+                      class="w-full rounded border-slate-300 border px-3 py-2">{{ old('chat_persona', $tenant->chat_persona) }}</textarea>
+            <p class="text-xs text-slate-400 mt-1">Dipakai saat AI membalas pesan WhatsApp masuk.</p>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="ai_paused" value="1" {{ $tenant->ai_paused ? 'checked' : '' }}>
+            ⏸️ Jeda auto-reply AI (pesan tetap tercatat, tapi AI tidak membalas)
+        </label>
+
         <button class="bg-slate-900 text-white rounded px-4 py-2 font-medium">Simpan</button>
     </form>
 </div>

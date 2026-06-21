@@ -19,7 +19,9 @@ class SettingController extends Controller
             'brand_name' => ['nullable', 'string', 'max:255'],
             'brand_description' => ['nullable', 'string', 'max:255'],
             'brand_persona' => ['nullable', 'string', 'max:1000'],
+            'chat_persona' => ['nullable', 'string', 'max:1000'],
         ]);
+        $data['ai_paused'] = $request->boolean('ai_paused');
 
         $tenancy->current()->update($data);
 

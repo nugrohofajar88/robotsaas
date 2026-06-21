@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Webhooks;
 
 use App\Http\Controllers\Controller;
+use App\Services\Whatsapp\ChatAutoReply;
 use App\Services\Whatsapp\WaInboundService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ use Illuminate\Http\Request;
  */
 class WaWebhookController extends Controller
 {
-    public function handle(Request $request, WaInboundService $inbound): JsonResponse
+    public function handle(Request $request, WaInboundService $inbound, ChatAutoReply $autoReply): JsonResponse
     {
         // Abaikan pesan grup.
         if ($request->boolean('isGroup')) {
@@ -29,7 +30,9 @@ class WaWebhookController extends Controller
             return response()->json(['ignored' => 'no_message']);
         }
 
-        $inbound->handleIncoming($phone, $text, is_string($name) ? $name : null);
+        $conv = $inbound->handleIncoming($phone, $text, is_string($name) ? $name : null);
+
+        $autoReply->handle($conv);
 
         return response()->json(['ok' => true]);
     }

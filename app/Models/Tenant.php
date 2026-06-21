@@ -12,12 +12,14 @@ class Tenant extends Model
     protected $fillable = [
         'name', 'slug', 'status', 'plan_id', 'trial_ends_at',
         'brand_name', 'brand_description', 'brand_persona',
+        'chat_persona', 'ai_paused',
     ];
 
     protected function casts(): array
     {
         return [
             'trial_ends_at' => 'datetime',
+            'ai_paused' => 'boolean',
         ];
     }
 
