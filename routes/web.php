@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ChannelController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Oauth\MetaOAuthController;
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
@@ -29,6 +30,10 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     // OAuth Meta (FB/IG posting)
     Route::get('/oauth/meta/redirect', [MetaOAuthController::class, 'redirect'])->name('oauth.meta.redirect');
     Route::get('/oauth/meta/callback', [MetaOAuthController::class, 'callback'])->name('oauth.meta.callback');
+
+    // Compose / posting
+    Route::get('/compose', [PostController::class, 'index'])->name('compose');
+    Route::post('/compose', [PostController::class, 'store']);
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
