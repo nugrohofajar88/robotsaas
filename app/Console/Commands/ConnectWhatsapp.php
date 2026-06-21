@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Models\ChannelConnection;
 use App\Models\Tenant;
+use App\Services\Whatsapp\WhatsappConnector;
 use Illuminate\Console\Command;
 
 /**
@@ -26,7 +26,7 @@ class ConnectWhatsapp extends Command
 
     protected $description = 'Sambungkan WhatsApp (Wablas/Fonnte) milik developer ke sebuah tenant';
 
-    public function handle(): int
+    public function handle(WhatsappConnector $connector): int
     {
         $tenant = Tenant::where('slug', $this->argument('tenant'))
             ->orWhere('id', $this->argument('tenant'))
@@ -46,25 +46,14 @@ class ConnectWhatsapp extends Command
             return self::FAILURE;
         }
 
-        $meta = [];
-        if ($phone = $this->option('phone')) {
-            $meta['phone'] = $phone;
-        }
-        if ($base = $this->option('base')) {
-            $meta['base_url'] = $base;
-        }
-
-        $conn = ChannelConnection::updateOrCreate(
-            ['channel' => 'whatsapp', 'external_id' => $device],
-            [
-                'tenant_id' => $tenant->id,
-                'driver' => $this->option('provider'),
-                'access_token' => $token,
-                'app_secret' => $this->option('secret') ?: null,
-                'meta' => $meta,
-                'is_active' => true,
-            ],
-        );
+        $conn = $connector->attach($tenant, [
+            'provider' => $this->option('provider'),
+            'device' => $device,
+            'token' => $token,
+            'secret' => $this->option('secret') ?: null,
+            'base' => $this->option('base') ?: null,
+            'phone' => $this->option('phone') ?: null,
+        ]);
 
         $this->info("WhatsApp tersambung ke tenant '{$tenant->name}' (device {$device}, driver {$conn->driver}).");
 

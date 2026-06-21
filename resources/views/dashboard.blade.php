@@ -33,6 +33,9 @@
             <a href="{{ route('compose') }}" class="bg-slate-900 text-white rounded px-4 py-2 text-sm">✍️ Compose / Posting</a>
             <a href="{{ route('channels') }}" class="border border-slate-300 rounded px-4 py-2 text-sm">🔗 Channels</a>
             <a href="{{ route('settings') }}" class="border border-slate-300 rounded px-4 py-2 text-sm">⚙️ Brand</a>
+            @if (\App\Http\Middleware\EnsureAdmin::isAdmin($user))
+                <a href="{{ route('admin.tenants') }}" class="border border-amber-300 bg-amber-50 text-amber-700 rounded px-4 py-2 text-sm">🛠️ Admin</a>
+            @endif
         </div>
     @else
         <p class="text-sm text-red-600">Tidak ada tenant aktif.</p>

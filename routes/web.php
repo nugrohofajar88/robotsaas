@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ChannelController;
@@ -49,6 +50,14 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::post('/compose/image', [PostController::class, 'generateImage'])->name('compose.image');
     Route::post('/compose/upload', [PostController::class, 'uploadImage'])->name('compose.upload');
     Route::post('/compose', [PostController::class, 'store']);
+});
+
+// Area developer/platform (lintas tenant) — bukan middleware 'tenant'.
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'tenants'])->name('tenants');
+    Route::get('/tenants/{tenant}', [AdminController::class, 'tenant'])->name('tenant');
+    Route::post('/tenants/{tenant}/whatsapp', [AdminController::class, 'storeWhatsapp'])->name('tenant.whatsapp');
+    Route::delete('/connections/{connection}', [AdminController::class, 'destroyConnection'])->name('connection.destroy');
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
