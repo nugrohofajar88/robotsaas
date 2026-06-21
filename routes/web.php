@@ -14,7 +14,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome');
+Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'login'));
 
 // Tamu: registrasi & login.
 Route::middleware('guest')->group(function () {
