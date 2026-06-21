@@ -9,24 +9,25 @@ class PlanSeeder extends Seeder
 {
     public function run(): void
     {
+        // Kuota per BULAN; null = tanpa batas.
         $plans = [
             [
                 'name' => 'Free',
                 'slug' => 'free',
                 'price' => 0,
-                'limits' => ['max_channels' => 1, 'max_messages' => 500, 'ai_text_quota' => 200, 'ai_image_quota' => 10],
+                'limits' => ['posts' => 30, 'images' => 30, 'wa_replies' => 50],
             ],
             [
                 'name' => 'Pro',
                 'slug' => 'pro',
                 'price' => 149000,
-                'limits' => ['max_channels' => 5, 'max_messages' => 10000, 'ai_text_quota' => 5000, 'ai_image_quota' => 300],
+                'limits' => ['posts' => 300, 'images' => 300, 'wa_replies' => 1000],
             ],
             [
                 'name' => 'Business',
                 'slug' => 'business',
                 'price' => 499000,
-                'limits' => ['max_channels' => null, 'max_messages' => null, 'ai_text_quota' => null, 'ai_image_quota' => null],
+                'limits' => ['posts' => null, 'images' => null, 'wa_replies' => null],
             ],
         ];
 

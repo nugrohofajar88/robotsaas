@@ -35,7 +35,7 @@ Stack: Laravel 13 (PHP 8.4/Herd), MySQL `chatbot_saas`. Semua fitur TDD — **80
 ## ⬜ Belum — lain
 
 - [ ] **Deploy ke hosting** — UNLOCK penting: WhatsApp inbound (Wablas POST webhook) + posting **gambar** ke Meta (Meta ambil URL gambar) hanya jalan saat app publik
-- [ ] **Billing + metering** — enforce limit paket + catat pemakaian AI/pesan per tenant + pembayaran (Midtrans/Stripe)
+- [ ] **Billing + metering** — enforce kuota paket + catat pemakaian + pembayaran (Midtrans/Stripe). Spec kuota sudah disepakati → lihat **[METERING.md](METERING.md)** (Free: 30 post / 30 gambar / 50 balas WA per 30 hari; posting per platform; reset rolling 30 hari)
 - [ ] **Lead scoring** — skor otomatis lead (panas/hangat/dingin); field `temperature`/`score` sudah ada
 - [ ] **Dashboard statistik** — angka lead, chat, postingan
 - [ ] **Refresh token Meta otomatis** — IG token ~60 hari (`isExpiring()` sudah ada, scheduler belum)
