@@ -18,18 +18,19 @@ class ImageGeneratorTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Config::set('services.gemini.key', 'TESTKEY');
-        Config::set('services.gemini.image_model', 'imagen-test');
+        Config::set('services.image.provider', 'openrouter');
+        Config::set('services.openrouter.key', 'TESTKEY');
+        Config::set('services.openrouter.image_model', 'google/gemini-2.5-flash-image');
         Storage::fake('public');
     }
 
     private function fakeImagen(): void
     {
-        $png = base64_encode('FAKE_PNG_BYTES');
+        $dataUri = 'data:image/png;base64,'.base64_encode('FAKE_PNG_BYTES');
         Http::fake([
-            'generativelanguage.googleapis.com/*' => Http::response([
-                'candidates' => [['content' => ['parts' => [
-                    ['inlineData' => ['mimeType' => 'image/png', 'data' => $png]],
+            'openrouter.ai/*' => Http::response([
+                'choices' => [['message' => ['images' => [
+                    ['type' => 'image_url', 'image_url' => ['url' => $dataUri]],
                 ]]]],
             ]),
         ]);
@@ -49,18 +50,18 @@ class ImageGeneratorTest extends TestCase
 
     public function test_tanpa_key_error(): void
     {
-        Config::set('services.gemini.key', '');
+        Config::set('services.openrouter.key', '');
 
         $res = app(ImageGenerator::class)->generate('x');
 
         $this->assertFalse($res['ok']);
-        $this->assertStringContainsString('GEMINI_API_KEY', $res['error']);
+        $this->assertStringContainsString('OPENROUTER_API_KEY', $res['error']);
     }
 
     public function test_error_api_ditangani(): void
     {
         Http::fake([
-            'generativelanguage.googleapis.com/*' => Http::response(['error' => ['message' => 'quota habis']], 429),
+            'openrouter.ai/*' => Http::response(['error' => ['message' => 'quota habis']], 429),
         ]);
 
         $res = app(ImageGenerator::class)->generate('x');

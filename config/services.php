@@ -47,7 +47,17 @@ return [
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-2.0-flash'),
-        'image_model' => env('GEMINI_IMAGE_MODEL', 'imagen-3.0-generate-002'),
+        'image_model' => env('GEMINI_IMAGE_MODEL', 'gemini-2.5-flash-image'),
+    ],
+
+    'openrouter' => [
+        'key' => env('OPENROUTER_API_KEY'),
+        'image_model' => env('OPENROUTER_IMAGE_MODEL', 'google/gemini-2.5-flash-image'),
+    ],
+
+    // Provider aktif untuk generate gambar: openrouter | gemini
+    'image' => [
+        'provider' => env('IMAGE_PROVIDER', 'openrouter'),
     ],
 
 ];
