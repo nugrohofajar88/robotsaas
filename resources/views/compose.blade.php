@@ -59,6 +59,19 @@
         <p class="text-xs text-slate-400">Hasil mengisi URL Gambar otomatis & muncul preview di bawah.</p>
     </form>
 
+    {{-- Form 1c: upload gambar sendiri --}}
+    <form method="POST" action="{{ route('compose.upload') }}" enctype="multipart/form-data"
+          class="space-y-2 mb-5 pb-5 border-b border-slate-100">
+        @csrf
+        <label class="block text-sm font-medium">📁 Upload gambar sendiri</label>
+        <div class="flex gap-2">
+            <input type="file" name="image_file" accept="image/*" required
+                   class="flex-1 rounded border-slate-300 border px-3 py-2 text-sm">
+            <button class="bg-slate-700 text-white rounded px-4 py-2 text-sm font-medium whitespace-nowrap">Upload</button>
+        </div>
+        <p class="text-xs text-slate-400">JPG/PNG/WebP, maks 8MB. Hasil mengisi URL Gambar & preview.</p>
+    </form>
+
     {{-- Form 2: posting --}}
     <form method="POST" action="{{ route('compose') }}" class="space-y-4">
         @csrf

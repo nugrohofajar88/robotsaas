@@ -10,6 +10,7 @@ use App\Support\Tenancy;
 use App\Support\TenantCredentials;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -58,6 +59,22 @@ class PostController extends Controller
         return $res['ok']
             ? $redirect->with('image_url', $res['url'])
             : $redirect->with('error_image', $res['error']);
+    }
+
+    public function uploadImage(Request $request, Tenancy $tenancy): RedirectResponse
+    {
+        $request->validate([
+            'image_file' => ['required', 'image', 'max:8192'], // maks 8MB (batas IG)
+        ]);
+
+        $disk = 'public_uploads';
+        $dir = 'posts/'.($tenancy->id() ?: 'shared');
+        $path = $request->file('image_file')->storePublicly($dir, $disk);
+
+        return redirect()->route('compose')
+            ->with('prompt', session('prompt'))
+            ->with('generated', session('generated'))
+            ->with('image_url', Storage::disk($disk)->url($path));
     }
 
     public function store(Request $request, TenantContentPublisher $publisher, TenantCredentials $creds): RedirectResponse

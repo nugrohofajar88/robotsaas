@@ -8,7 +8,9 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Support\Tenancy;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PostPublishTest extends TestCase
@@ -107,6 +109,27 @@ class PostPublishTest extends TestCase
         $this->from(route('compose'))
             ->post('/compose', ['platforms' => ['facebook']])
             ->assertSessionHasErrors('caption');
+    }
+
+    public function test_upload_gambar_disimpan_dan_mengisi_sesi(): void
+    {
+        Storage::fake('public_uploads');
+
+        $this->post('/compose/upload', ['image_file' => UploadedFile::fake()->image('foto.jpg')])
+            ->assertRedirect(route('compose'))
+            ->assertSessionHas('image_url');
+
+        $files = Storage::disk('public_uploads')->allFiles('posts/'.$this->tenant->id);
+        $this->assertCount(1, $files);
+    }
+
+    public function test_upload_harus_file_gambar(): void
+    {
+        Storage::fake('public_uploads');
+
+        $this->from(route('compose'))
+            ->post('/compose/upload', ['image_file' => UploadedFile::fake()->create('dokumen.pdf', 10, 'application/pdf')])
+            ->assertSessionHasErrors('image_file');
     }
 
     public function test_riwayat_post_terisolasi_per_tenant(): void
