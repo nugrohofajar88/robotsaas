@@ -4,15 +4,17 @@ Status: **desain disepakati, belum diimplement.** Definisi paket sudah masuk `Pl
 
 ---
 
-## 1. Paket & kuota (per periode bulanan)
+## 1. Paket & kuota
 
-| Paket | posts | images | wa_replies | Harga |
-|---|---|---|---|---|
-| Free | 30 | 30 | 50 | Gratis |
-| Pro | 300 | 300 | 1.000 | Rp 149rb |
-| Business | ∞ (null) | ∞ | ∞ | Rp 499rb |
+| Paket | posts | images | wa_replies | Periode | Harga |
+|---|---|---|---|---|---|
+| **Free (Trial)** | 30 | 30 | 50 | **sekali, 14 hari** | Gratis |
+| Pro | 300 | 300 | 1.000 | per bulan (rolling 30 hari) | Rp 149rb |
+| Business | ∞ (null) | ∞ | ∞ | per bulan | Rp 499rb |
 
 `null` = tanpa batas. Disimpan di `plans.limits` (JSON).
+
+**Free = trial 14 hari SEKALI.** Jatah di atas berlaku untuk seluruh masa trial (bukan bulanan, tidak reset). Trial berakhir saat **14 hari lewat ATAU jatah habis** (mana lebih dulu) → wajib **upgrade** ke paket berbayar. Tidak ada paket gratis permanen.
 
 ## 2. Metrik yang dihitung (3)
 
@@ -24,23 +26,30 @@ Status: **desain disepakati, belum diimplement.** Definisi paket sudah masuk `Pl
 
 **Gratis (tak dihitung):** caption teks AI, upload gambar, balas manual, terima pesan masuk.
 
-## 3. Periode reset: **rolling 30 hari dari tanggal mulai tenant**
+## 3. Periode kuota
 
-- Anchor = `tenants.created_at` (atau `subscription.started_at` saat sudah ada billing).
-- Periode aktif = jendela 30 hari yang memuat `now`, dihitung dari anchor.
-- Saat periode lewat → kuota terhitung mulai dari 0 lagi (otomatis karena counter di-key per periode).
+**Trial (Free):** TIDAK ada reset. Satu jendela `created_at` → `created_at + 14 hari`. Counter dihitung sekali untuk seluruh masa trial. Lewat 14 hari → `status = expired`.
+
+**Berbayar (Pro/Business):** rolling 30 hari dari awal langganan.
+- Anchor = `subscription.started_at` (atau `tenants.created_at` sebelum ada billing).
+- Periode aktif = jendela 30 hari yang memuat `now`.
+- Lewat periode → counter mulai dari 0 lagi (otomatis karena di-key per periode).
 
 `period_start(now) = anchor + floor((now - anchor) / 30hari) * 30hari`
 
-## 4. Perilaku saat kuota habis
+## 4. Perilaku saat kuota / trial habis
+
+**Per metrik habis (kuota):**
 
 | Metrik habis | Perilaku |
 |---|---|
-| `posts` | tombol Posting nonaktif + banner "Kuota habis — Upgrade". Caption/gambar tetap boleh (kalau kuotanya masih). |
+| `posts` | tombol Posting nonaktif + banner "Kuota habis — Upgrade". Fitur lain (yang kuotanya masih) tetap jalan. |
 | `images` | tombol Generate gambar nonaktif + ajakan upgrade. Upload sendiri tetap boleh. |
 | `wa_replies` | **AI berhenti membalas WA**; pesan tetap masuk & tersimpan; operator masih bisa balas manual. |
 
-Selalu tampilkan sisa kuota (mis. "12/30 posting tersisa") + CTA upgrade.
+**Trial 14 hari berakhir (waktu habis):** `tenants.status = expired`. SEMUA fitur produktif diblok (posting, generate, AI reply). Yang tetap bisa diakses: halaman **Upgrade/Billing**, data lama (read-only). Data tidak dihapus. Middleware `tenant` cek status → redirect ke halaman upgrade bila expired.
+
+Selalu tampilkan sisa kuota + sisa hari trial (mis. "12/30 posting · trial 5 hari lagi") + CTA upgrade.
 
 ## 5. Sketsa implementasi (untuk nanti)
 
