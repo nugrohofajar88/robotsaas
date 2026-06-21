@@ -27,7 +27,13 @@ class PostController extends Controller
     {
         $data = $request->validate(['prompt' => ['required', 'string', 'max:1000']]);
 
-        $res = $ai->generate($data['prompt'], $tenancy->current()?->name);
+        $tenant = $tenancy->current();
+        $res = $ai->generate(
+            $data['prompt'],
+            $tenant?->brandName(),
+            $tenant?->brand_description,
+            $tenant?->brand_persona,
+        );
 
         if (! $res['ok']) {
             return redirect()->route('compose')

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Log;
  */
 class CaptionGenerator
 {
-    public function generate(string $prompt, ?string $brand = null, ?string $desc = null): array
+    public function generate(string $prompt, ?string $brand = null, ?string $desc = null, ?string $persona = null): array
     {
         $key = (string) config('services.gemini.key');
         if ($key === '') {
@@ -24,13 +24,14 @@ class CaptionGenerator
         $model = (string) config('services.gemini.model', 'gemini-2.0-flash');
         $brand = trim((string) ($brand ?: 'bisnis Anda'));
         $descLine = $desc ? ", {$desc}" : '';
+        $personaLine = $persona ? "\n- Gaya/tone: {$persona}." : '';
 
         $instructions = <<<TXT
         Anda copywriter media sosial untuk {$brand}{$descLine}.
         Tulis SATU caption postingan Facebook/Instagram berdasarkan permintaan pengguna:
         - Bahasa Indonesia, menarik, persuasif, dan natural (bukan kaku/robotik).
         - Pakai emoji secukupnya dan 3-6 hashtag relevan di akhir.
-        - Jangan mengarang fakta spesifik (harga, alamat, angka) bila tidak diberikan.
+        - Jangan mengarang fakta spesifik (harga, alamat, angka) bila tidak diberikan.{$personaLine}
         - Hanya keluarkan teks caption-nya saja, tanpa label/penjelasan.
         TXT;
 

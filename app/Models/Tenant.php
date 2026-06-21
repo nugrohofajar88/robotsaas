@@ -9,7 +9,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tenant extends Model
 {
-    protected $fillable = ['name', 'slug', 'status', 'plan_id', 'trial_ends_at'];
+    protected $fillable = [
+        'name', 'slug', 'status', 'plan_id', 'trial_ends_at',
+        'brand_name', 'brand_description', 'brand_persona',
+    ];
 
     protected function casts(): array
     {
@@ -38,5 +41,11 @@ class Tenant extends Model
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    /** Nama brand untuk AI/UI — pakai brand_name bila diisi, jika tidak nama tenant. */
+    public function brandName(): string
+    {
+        return trim((string) $this->brand_name) ?: $this->name;
     }
 }
