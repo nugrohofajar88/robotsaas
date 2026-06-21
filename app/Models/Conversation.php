@@ -12,6 +12,9 @@ class Conversation extends Model
 {
     use BelongsToTenant;
 
+    /** Tahap pipeline lead (berurutan). */
+    public const STAGES = ['baru', 'terkualifikasi', 'negosiasi', 'closing', 'selesai'];
+
     protected $fillable = [
         'tenant_id', 'contact_id', 'channel', 'stage', 'temperature', 'score',
         'ai_enabled', 'summary', 'last_message_at', 'unread',
@@ -31,6 +34,11 @@ class Conversation extends Model
     public function contact(): BelongsTo
     {
         return $this->belongsTo(Contact::class);
+    }
+
+    public function stageLabel(): string
+    {
+        return ucfirst((string) $this->stage);
     }
 
     public function messages(): HasMany

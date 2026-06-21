@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\InboxController;
 use App\Http\Controllers\Oauth\MetaOAuthController;
+use App\Http\Controllers\PipelineController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,10 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('/inbox/{conversation}', [InboxController::class, 'show'])->name('inbox.show');
     Route::post('/inbox/{conversation}/reply', [InboxController::class, 'reply'])->name('inbox.reply');
     Route::post('/inbox/{conversation}/toggle-ai', [InboxController::class, 'toggleAi'])->name('inbox.toggle-ai');
+
+    // Pipeline / CRM stages
+    Route::get('/pipeline', [PipelineController::class, 'index'])->name('pipeline');
+    Route::post('/inbox/{conversation}/stage', [PipelineController::class, 'updateStage'])->name('inbox.stage');
 
     // Produk & kategori (per tenant)
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');

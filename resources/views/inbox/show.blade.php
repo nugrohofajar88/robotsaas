@@ -8,12 +8,15 @@
             <span class="text-sm text-slate-400">{{ $conv->contact->phone }}</span>
         </h1>
     </div>
-    <form method="POST" action="{{ route('inbox.toggle-ai', $conv->id) }}">
-        @csrf
-        <button class="text-sm rounded px-3 py-1.5 border {{ $conv->ai_enabled ? 'bg-green-50 border-green-300 text-green-700' : 'bg-slate-100 border-slate-300 text-slate-600' }}">
-            {{ $conv->ai_enabled ? '🤖 AI aktif' : '✋ Ambil alih (AI off)' }}
-        </button>
-    </form>
+    <div class="flex items-center gap-3">
+        @include('partials.stage-form', ['conv' => $conv])
+        <form method="POST" action="{{ route('inbox.toggle-ai', $conv->id) }}">
+            @csrf
+            <button class="text-sm rounded px-3 py-1.5 border {{ $conv->ai_enabled ? 'bg-green-50 border-green-300 text-green-700' : 'bg-slate-100 border-slate-300 text-slate-600' }}">
+                {{ $conv->ai_enabled ? '🤖 AI aktif' : '✋ Ambil alih (AI off)' }}
+            </button>
+        </form>
+    </div>
 </div>
 
 <div class="bg-white rounded-xl shadow p-4 mb-4 space-y-2 max-h-[60vh] overflow-y-auto">

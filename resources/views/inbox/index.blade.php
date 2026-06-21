@@ -22,6 +22,7 @@
                     <span class="inline-block bg-green-500 text-white text-xs rounded-full px-2 py-0.5">{{ $c->unread }}</span>
                 @endif
                 <div class="text-xs text-slate-400 mt-1">{{ optional($c->last_message_at)->diffForHumans() }}</div>
+                <span class="text-[10px] bg-slate-100 rounded px-1.5 py-0.5 capitalize text-slate-500">{{ $c->stage }}</span>
                 @unless ($c->ai_enabled)
                     <span class="text-xs text-amber-600">AI off</span>
                 @endunless
