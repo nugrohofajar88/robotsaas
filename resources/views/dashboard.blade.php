@@ -31,6 +31,7 @@
         <div class="flex gap-3 pt-2">
             <a href="{{ route('inbox') }}" class="bg-slate-900 text-white rounded px-4 py-2 text-sm">💬 Inbox</a>
             <a href="{{ route('compose') }}" class="bg-slate-900 text-white rounded px-4 py-2 text-sm">✍️ Compose / Posting</a>
+            <a href="{{ route('products.index') }}" class="border border-slate-300 rounded px-4 py-2 text-sm">📦 Produk</a>
             <a href="{{ route('channels') }}" class="border border-slate-300 rounded px-4 py-2 text-sm">🔗 Channels</a>
             <a href="{{ route('settings') }}" class="border border-slate-300 rounded px-4 py-2 text-sm">⚙️ Brand</a>
             @if (\App\Http\Middleware\EnsureAdmin::isAdmin($user))
