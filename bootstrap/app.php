@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Kenali HTTPS dari proxy (cloudflared tunnel) saat dev/onboarding.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'tenant' => \App\Http\Middleware\SetTenantFromUser::class,
             'tenant.webhook' => \App\Http\Middleware\ResolveTenantFromWebhook::class,
