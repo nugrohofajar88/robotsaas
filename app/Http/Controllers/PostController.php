@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Services\Ai\CaptionGenerator;
 use App\Services\Meta\TenantContentPublisher;
+use App\Support\Tenancy;
 use App\Support\TenantCredentials;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,6 +19,23 @@ class PostController extends Controller
             'hasFacebook' => $creds->has('facebook'),
             'hasInstagram' => $creds->has('instagram'),
         ]);
+    }
+
+    public function generate(Request $request, CaptionGenerator $ai, Tenancy $tenancy): RedirectResponse
+    {
+        $data = $request->validate(['prompt' => ['required', 'string', 'max:1000']]);
+
+        $res = $ai->generate($data['prompt'], $tenancy->current()?->name);
+
+        if (! $res['ok']) {
+            return redirect()->route('compose')
+                ->with('prompt', $data['prompt'])
+                ->with('error_caption', $res['error']);
+        }
+
+        return redirect()->route('compose')
+            ->with('prompt', $data['prompt'])
+            ->with('generated', $res['caption']);
     }
 
     public function store(Request $request, TenantContentPublisher $publisher, TenantCredentials $creds): RedirectResponse

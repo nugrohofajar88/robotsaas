@@ -14,12 +14,32 @@
         </div>
     @endif
 
+    @if (session('error_caption'))
+        <div class="mb-4 rounded bg-amber-50 border border-amber-200 text-amber-800 px-4 py-2 text-sm">
+            Gagal generate caption: {{ session('error_caption') }}
+        </div>
+    @endif
+
+    {{-- Form 1: generate caption dengan AI --}}
+    <form method="POST" action="{{ route('compose.generate') }}" class="space-y-2 mb-5 pb-5 border-b border-slate-100">
+        @csrf
+        <label class="block text-sm font-medium">✨ Generate caption dengan AI</label>
+        <div class="flex gap-2">
+            <input name="prompt" value="{{ session('prompt') }}"
+                   placeholder="mis. promo akhir tahun untuk produk baru"
+                   class="flex-1 rounded border-slate-300 border px-3 py-2">
+            <button class="bg-violet-600 text-white rounded px-4 py-2 text-sm font-medium whitespace-nowrap">Generate</button>
+        </div>
+        <p class="text-xs text-slate-400">Hasil AI muncul di kolom Caption — bisa kamu edit sebelum posting.</p>
+    </form>
+
+    {{-- Form 2: posting --}}
     <form method="POST" action="{{ route('compose') }}" class="space-y-4">
         @csrf
         <div>
             <label class="block text-sm mb-1">Caption</label>
-            <textarea name="caption" rows="4" required
-                      class="w-full rounded border-slate-300 border px-3 py-2">{{ old('caption') }}</textarea>
+            <textarea name="caption" rows="5" required
+                      class="w-full rounded border-slate-300 border px-3 py-2">{{ old('caption', session('generated')) }}</textarea>
         </div>
         <div>
             <label class="block text-sm mb-1">URL Gambar <span class="text-slate-400">(publik — wajib untuk Instagram)</span></label>
