@@ -1,0 +1,33 @@
+@extends('layouts.app')
+@section('content')
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">Dashboard</h1>
+    <form method="POST" action="/logout">
+        @csrf
+        <button class="text-sm text-slate-600 underline">Keluar</button>
+    </form>
+</div>
+
+<div class="bg-white rounded-xl shadow p-6 space-y-3">
+    <p>Halo, <span class="font-medium">{{ $user->name }}</span> 👋</p>
+
+    @if ($tenant)
+        <div class="rounded-lg bg-slate-50 border border-slate-200 p-4 text-sm">
+            <div class="flex justify-between"><span class="text-slate-500">Workspace</span>
+                <span class="font-medium">{{ $tenant->name }}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Status</span>
+                <span class="font-medium capitalize">{{ $tenant->status }}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Paket</span>
+                <span class="font-medium">{{ $tenant->plan?->name ?? '—' }}</span></div>
+            @if ($tenant->trial_ends_at)
+                <div class="flex justify-between"><span class="text-slate-500">Trial berakhir</span>
+                    <span class="font-medium">{{ $tenant->trial_ends_at->format('d M Y') }}</span></div>
+            @endif
+        </div>
+        <p class="text-sm text-slate-500">Channel tersambung:
+            {{ $tenant->channelConnections()->count() }} — sambungkan WhatsApp/Meta di langkah berikutnya.</p>
+    @else
+        <p class="text-sm text-red-600">Tidak ada tenant aktif.</p>
+    @endif
+</div>
+@endsection
