@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ChannelController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InboxController;
 use App\Http\Controllers\Oauth\MetaOAuthController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\SettingController;
@@ -31,6 +32,12 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     // OAuth Meta (FB/IG posting)
     Route::get('/oauth/meta/redirect', [MetaOAuthController::class, 'redirect'])->name('oauth.meta.redirect');
     Route::get('/oauth/meta/callback', [MetaOAuthController::class, 'callback'])->name('oauth.meta.callback');
+
+    // Inbox WhatsApp
+    Route::get('/inbox', [InboxController::class, 'index'])->name('inbox');
+    Route::get('/inbox/{conversation}', [InboxController::class, 'show'])->name('inbox.show');
+    Route::post('/inbox/{conversation}/reply', [InboxController::class, 'reply'])->name('inbox.reply');
+    Route::post('/inbox/{conversation}/toggle-ai', [InboxController::class, 'toggleAi'])->name('inbox.toggle-ai');
 
     // Pengaturan brand/persona
     Route::get('/settings', [SettingController::class, 'edit'])->name('settings');
