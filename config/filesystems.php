@@ -47,6 +47,17 @@ return [
             'report' => false,
         ],
 
+        // Menulis LANGSUNG ke public/uploads — tanpa symlink (aman di shared
+        // hosting yang tidak mendukung `php artisan storage:link`).
+        'public_uploads' => [
+            'driver' => 'local',
+            'root' => public_path('uploads'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/uploads',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

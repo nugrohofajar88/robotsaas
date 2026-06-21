@@ -21,7 +21,7 @@ class ImageGeneratorTest extends TestCase
         Config::set('services.image.provider', 'openrouter');
         Config::set('services.openrouter.key', 'TESTKEY');
         Config::set('services.openrouter.image_model', 'google/gemini-2.5-flash-image');
-        Storage::fake('public');
+        Storage::fake('public_uploads');
     }
 
     private function fakeImagen(): void
@@ -44,8 +44,8 @@ class ImageGeneratorTest extends TestCase
 
         $this->assertTrue($res['ok']);
         $this->assertStringStartsWith('posts/7/', $res['path']);
-        Storage::disk('public')->assertExists($res['path']);
-        $this->assertStringContainsString('/storage/posts/7/', $res['url']);
+        Storage::disk('public_uploads')->assertExists($res['path']);
+        $this->assertStringContainsString('posts/7/', $res['url']);
     }
 
     public function test_tanpa_key_error(): void
@@ -83,6 +83,6 @@ class ImageGeneratorTest extends TestCase
             ->post('/compose/image', ['image_prompt' => 'foto produk', 'aspect' => '1:1']);
 
         $res->assertRedirect(route('compose'));
-        $this->assertStringContainsString('/storage/posts/'.$tenant->id.'/', session('image_url'));
+        $this->assertStringContainsString("posts/{$tenant->id}/", session('image_url'));
     }
 }

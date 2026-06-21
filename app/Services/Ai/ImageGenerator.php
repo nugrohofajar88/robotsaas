@@ -29,10 +29,12 @@ class ImageGenerator
             return $img;
         }
 
+        // Disk public_uploads = public/uploads (tanpa symlink — ramah shared hosting).
+        $disk = Storage::disk('public_uploads');
         $path = 'posts/'.($tenantId ?: 'shared').'/'.Str::uuid()->toString().'.png';
-        Storage::disk('public')->put($path, $img['binary']);
+        $disk->put($path, $img['binary']);
 
-        return ['ok' => true, 'path' => $path, 'url' => Storage::disk('public')->url($path)];
+        return ['ok' => true, 'path' => $path, 'url' => $disk->url($path)];
     }
 
     /** @return array{ok: bool, binary?: string, error?: string} */
