@@ -45,15 +45,6 @@
         </button>
     </form>
 
-    <div class="flex items-center my-lg">
-        <div class="flex-1 h-px bg-outline-variant/50"></div>
-        <span class="px-md text-label-md text-outline">Atau masuk dengan</span>
-        <div class="flex-1 h-px bg-outline-variant/50"></div>
-    </div>
-    <button type="button" onclick="alert('Login dengan Google segera hadir.')"
-            class="w-full h-12 bg-white border border-outline-variant rounded-lg font-semibold text-on-surface hover:bg-surface-container-low active:scale-[0.98] transition-all flex items-center justify-center gap-md">
-        <span class="material-symbols-outlined text-[20px]">g_translate</span> Google
-    </button>
 </div>
 
 <p class="mt-lg text-center text-body-md text-on-surface-variant">
