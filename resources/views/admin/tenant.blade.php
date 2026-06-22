@@ -31,6 +31,15 @@
         <h2 class="text-title-lg font-semibold mb-1 flex items-center gap-2"><span class="material-symbols-outlined text-primary">chat</span> Sambungkan WhatsApp</h2>
         <p class="text-body-sm text-on-surface-variant mb-md">Webhook URL: <code class="bg-surface-container-high px-1.5 py-0.5 rounded text-[12px]">{{ url('/api/webhooks/wablas') }}</code></p>
 
+        @foreach ($waRequests as $req)
+            <div class="mb-md rounded-lg bg-tertiary-container/15 px-4 py-3 text-body-sm">
+                <p class="font-semibold text-on-tertiary-container flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">pending_actions</span> Permintaan klien</p>
+                <p class="mt-1">Nomor: <b>{{ $req->phone }}</b></p>
+                <p>Alamat: {{ $req->address }}</p>
+                @if ($req->note)<p>Catatan: {{ $req->note }}</p>@endif
+            </div>
+        @endforeach
+
         @if ($errors->any())
             <div class="mb-md rounded-lg bg-error-container text-on-error-container px-4 py-2 text-body-sm">
                 <ul class="list-disc list-inside">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>

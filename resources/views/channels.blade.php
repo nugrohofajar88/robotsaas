@@ -17,9 +17,6 @@
         @else
             <p class="text-body-sm text-on-tertiary-container bg-tertiary-container/15 rounded-lg px-3 py-2">META_APP_ID belum diisi di .env.</p>
         @endif
-        <p class="text-[12px] text-on-surface-variant mt-md border-t border-outline-variant/30 pt-3">
-            💬 <b>WhatsApp</b> disiapkan oleh admin: kirim nomor WA-mu, lalu scan QR sekali.
-        </p>
     </div>
 
     <div class="bg-white rounded-2xl card-shadow border border-outline-variant/30 p-lg">
@@ -48,5 +45,28 @@
             @endforelse
         </div>
     </div>
+</div>
+
+{{-- WhatsApp --}}
+<div class="bg-white rounded-2xl card-shadow border border-outline-variant/30 p-lg mt-lg max-w-2xl">
+    <div class="flex items-center gap-2 mb-1">
+        <div class="bg-primary/10 p-2 rounded-lg"><span class="material-symbols-outlined text-primary">chat</span></div>
+        <h2 class="text-title-lg font-semibold">WhatsApp</h2>
+    </div>
+
+    @if ($hasWhatsapp)
+        <p class="text-body-sm text-on-primary-container bg-primary-container/15 rounded-lg px-3 py-2 mt-md">✅ WhatsApp sudah tersambung & aktif.</p>
+    @elseif ($waRequest && $waRequest->isPending())
+        <div class="mt-md rounded-lg bg-tertiary-container/15 px-4 py-3">
+            <p class="text-body-sm font-semibold text-on-tertiary-container">⏳ Permintaan terkirim — menunggu admin menyambungkan.</p>
+            <p class="text-body-sm text-on-surface-variant mt-1">Nomor: <b>{{ $waRequest->phone }}</b></p>
+            <p class="text-body-sm text-on-surface-variant">Alamat: {{ $waRequest->address }}</p>
+        </div>
+        <p class="text-[12px] text-on-surface-variant mt-2">Perlu ubah? Kirim ulang form di bawah.</p>
+        @include('partials.wa-request-form', ['waRequest' => $waRequest])
+    @else
+        <p class="text-body-sm text-on-surface-variant mt-1 mb-md">Ajukan nomor WhatsApp bisnismu. Admin akan menyiapkan koneksi (kamu cukup scan QR sekali nanti).</p>
+        @include('partials.wa-request-form', ['waRequest' => $waRequest])
+    @endif
 </div>
 @endsection

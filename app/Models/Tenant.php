@@ -45,6 +45,11 @@ class Tenant extends Model
         return $this->hasMany(Product::class);
     }
 
+    public function whatsappRequests(): HasMany
+    {
+        return $this->hasMany(WhatsappRequest::class);
+    }
+
     public function categories(): HasMany
     {
         return $this->hasMany(Category::class);

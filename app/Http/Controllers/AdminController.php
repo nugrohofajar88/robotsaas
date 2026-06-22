@@ -28,6 +28,7 @@ class AdminController extends Controller
         return view('admin.tenant', [
             'tenant' => $model,
             'connections' => $model->channelConnections()->orderBy('channel')->get(),
+            'waRequests' => $model->whatsappRequests()->where('status', 'pending')->latest()->get(),
         ]);
     }
 
@@ -45,6 +46,9 @@ class AdminController extends Controller
         ]);
 
         $connector->attach($model, $data);
+
+        // Tutup permintaan pending tenant ini (sudah disambungkan).
+        $model->whatsappRequests()->where('status', 'pending')->update(['status' => 'connected']);
 
         return redirect()->route('admin.tenant', $model->id)
             ->with('status', 'WhatsApp tersambung. Webhook URL: '.url('/api/webhooks/'.$data['provider']));

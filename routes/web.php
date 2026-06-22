@@ -31,6 +31,7 @@ Route::middleware(['auth', 'tenant'])->group(function () {
 
     // Channels (onboarding)
     Route::get('/channels', [ChannelController::class, 'index'])->name('channels');
+    Route::post('/channels/whatsapp-request', [ChannelController::class, 'requestWhatsapp'])->name('channels.wa-request');
     Route::delete('/channels/{connection}', [ChannelController::class, 'destroy'])->name('channels.destroy');
 
     // OAuth Meta (FB/IG posting)
