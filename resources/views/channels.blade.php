@@ -48,7 +48,7 @@
 </div>
 
 {{-- WhatsApp --}}
-<div class="bg-white rounded-2xl card-shadow border border-outline-variant/30 p-lg mt-lg max-w-2xl">
+<div class="bg-white rounded-2xl card-shadow border border-outline-variant/30 p-lg mt-lg">
     <div class="flex items-center gap-2 mb-1">
         <div class="bg-primary/10 p-2 rounded-lg"><span class="material-symbols-outlined text-primary">chat</span></div>
         <h2 class="text-title-lg font-semibold">WhatsApp</h2>
