@@ -21,26 +21,6 @@
         @endif
     </div>
 
-    {{-- Action cards --}}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
-        <a href="{{ route('compose') }}" class="group relative overflow-hidden bg-primary p-lg rounded-2xl transition-all hover:scale-[1.01] hover:shadow-lg">
-            <div class="relative z-10">
-                <div class="bg-white/20 w-fit p-3 rounded-xl mb-md"><span class="material-symbols-outlined text-white text-3xl">edit_note</span></div>
-                <h3 class="text-white text-title-lg font-semibold mb-base">Tulis Postingan Baru</h3>
-                <p class="text-white/80 text-body-sm">Rancang konten media sosial otomatis untuk brand Anda.</p>
-            </div>
-            <span class="material-symbols-outlined text-[120px] text-white absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">edit_square</span>
-        </a>
-        <a href="{{ route('inbox') }}" class="group relative overflow-hidden bg-white border border-outline-variant p-lg rounded-2xl card-shadow transition-all hover:scale-[1.01] hover:shadow-lg">
-            <div class="relative z-10">
-                <div class="bg-secondary/10 w-fit p-3 rounded-xl mb-md"><span class="material-symbols-outlined text-secondary text-3xl">chat_bubble</span></div>
-                <h3 class="text-on-surface text-title-lg font-semibold mb-base">Buka WhatsApp Inbox</h3>
-                <p class="text-on-surface-variant text-body-sm">Balas pesan dari calon pembeli dengan bantuan AI.</p>
-            </div>
-            <span class="material-symbols-outlined text-[120px] text-secondary absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">forum</span>
-        </a>
-    </div>
-
     {{-- Stats --}}
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
         @php
