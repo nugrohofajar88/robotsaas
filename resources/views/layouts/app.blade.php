@@ -19,6 +19,12 @@
     ];
     $trialDays = ($tenant && $tenant->trial_ends_at && $tenant->trial_ends_at->isFuture())
         ? (int) ceil(now()->floatDiffInDays($tenant->trial_ends_at)) : null;
+
+    $pageTitle = 'RobotSaaS';
+    foreach ($nav as $it) {
+        if (request()->routeIs($it['on'])) { $pageTitle = $it['label']; break; }
+    }
+    if (request()->routeIs('admin.*')) { $pageTitle = 'Admin'; }
 @endphp
 
 <div class="flex min-h-screen">
@@ -59,10 +65,7 @@
         <header class="flex justify-between items-center px-lg py-md w-full sticky top-0 z-40 bg-surface-container-lowest shadow-sm border-b border-outline-variant">
             <div class="flex items-center gap-md flex-1">
                 <div class="md:hidden text-headline-md font-bold text-primary">RobotSaaS</div>
-                <div class="hidden md:flex relative w-full max-w-md">
-                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-                    <input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary/20 text-body-sm" placeholder="Cari…" type="text"/>
-                </div>
+                <h1 class="hidden md:block text-title-lg font-semibold">{{ $pageTitle }}</h1>
             </div>
             <div class="flex items-center gap-md">
                 @if ($trialDays !== null)
