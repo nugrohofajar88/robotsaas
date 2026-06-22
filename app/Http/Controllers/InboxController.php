@@ -4,18 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Models\Conversation;
 use App\Services\Whatsapp\GatewayFactory;
+use App\Support\Tenancy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class InboxController extends Controller
 {
-    public function index()
+    public function index(Tenancy $tenancy)
     {
         $conversations = Conversation::with(['contact', 'latestMessage'])
             ->orderByDesc('last_message_at')
             ->get();
 
-        return view('inbox.index', ['conversations' => $conversations]);
+        return view('inbox.index', [
+            'conversations' => $conversations,
+            'aiPaused' => (bool) $tenancy->current()?->ai_paused,
+        ]);
+    }
+
+    public function togglePause(Tenancy $tenancy): RedirectResponse
+    {
+        $tenant = $tenancy->current();
+        $tenant->update(['ai_paused' => ! $tenant->ai_paused]);
+
+        return back()->with('status', $tenant->ai_paused
+            ? 'AI dijeda — pesan tetap masuk, AI tidak membalas.'
+            : 'AI diaktifkan kembali.');
     }
 
     public function show(int $conversation)

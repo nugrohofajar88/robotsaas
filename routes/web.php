@@ -43,6 +43,7 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('/inbox/{conversation}', [InboxController::class, 'show'])->name('inbox.show');
     Route::post('/inbox/{conversation}/reply', [InboxController::class, 'reply'])->name('inbox.reply');
     Route::post('/inbox/{conversation}/toggle-ai', [InboxController::class, 'toggleAi'])->name('inbox.toggle-ai');
+    Route::post('/inbox/toggle-pause', [InboxController::class, 'togglePause'])->name('inbox.toggle-pause');
 
     // Pipeline / CRM stages
     Route::get('/pipeline', [PipelineController::class, 'index'])->name('pipeline');

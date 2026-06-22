@@ -1,9 +1,26 @@
 @extends('layouts.app')
 @section('content')
-<div class="mb-lg">
-    <h1 class="text-headline-lg font-bold text-primary">WhatsApp Inbox</h1>
-    <p class="text-body-md text-on-surface-variant">Kelola percakapan & balas calon pembeli.</p>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md mb-lg">
+    <div>
+        <h1 class="text-headline-lg font-bold text-primary">WhatsApp Inbox</h1>
+        <p class="text-body-md text-on-surface-variant">Kelola percakapan & balas calon pembeli.</p>
+    </div>
+    <form method="POST" action="{{ route('inbox.toggle-pause') }}">
+        @csrf
+        <button class="flex items-center gap-2 rounded-lg px-4 py-2.5 text-label-md font-semibold border
+            {{ $aiPaused ? 'bg-tertiary-container/15 text-on-tertiary-container border-tertiary/40' : 'bg-primary-container/10 text-primary border-primary/30' }}">
+            <span class="material-symbols-outlined text-[18px]">{{ $aiPaused ? 'play_arrow' : 'pause' }}</span>
+            {{ $aiPaused ? 'AI Dijeda — Aktifkan' : 'Jeda AI (semua chat)' }}
+        </button>
+    </form>
 </div>
+
+@if ($aiPaused)
+    <div class="mb-lg rounded-lg bg-tertiary-container/15 text-on-tertiary-container px-4 py-2.5 text-body-sm flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">pause_circle</span>
+        AI sedang dijeda untuk semua percakapan. Pesan tetap masuk & tersimpan, tapi AI tidak membalas otomatis.
+    </div>
+@endif
 
 <div class="bg-white rounded-2xl card-shadow border border-outline-variant/30 overflow-hidden divide-y divide-outline-variant/20">
     @forelse ($conversations as $c)
