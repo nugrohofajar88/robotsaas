@@ -12,12 +12,17 @@ class InboxController extends Controller
 {
     public function index(Tenancy $tenancy)
     {
-        $conversations = Conversation::with(['contact', 'latestMessage'])
-            ->orderByDesc('last_message_at')
-            ->get();
+        return $this->render(null, $tenancy);
+    }
 
+    /** Render layar inbox dua-panel; $selected = percakapan terpilih (boleh null). */
+    private function render(?Conversation $selected, Tenancy $tenancy)
+    {
         return view('inbox.index', [
-            'conversations' => $conversations,
+            'conversations' => Conversation::with(['contact', 'latestMessage'])
+                ->orderByDesc('last_message_at')->get(),
+            'selected' => $selected,
+            'messages' => $selected ? $selected->messages()->orderBy('id')->get() : collect(),
             'aiPaused' => (bool) $tenancy->current()?->ai_paused,
         ]);
     }
@@ -32,16 +37,13 @@ class InboxController extends Controller
             : 'AI diaktifkan kembali.');
     }
 
-    public function show(int $conversation)
+    public function show(int $conversation, Tenancy $tenancy)
     {
         // Lookup eksplisit → global scope tenant aktif berlaku (isolasi; 404 lintas tenant).
         $conv = Conversation::with('contact')->findOrFail($conversation);
         $conv->update(['unread' => 0]);
 
-        return view('inbox.show', [
-            'conv' => $conv,
-            'messages' => $conv->messages()->orderBy('id')->get(),
-        ]);
+        return $this->render($conv, $tenancy);
     }
 
     public function reply(Request $request, int $conversation, GatewayFactory $gateways): RedirectResponse
